@@ -1,0 +1,50 @@
+﻿<Window x:Class="YoutubeDownloaderApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="YouTube Audio Downloader"
+        Height="500" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1E1E">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- URL Input -->
+        <StackPanel Orientation="Horizontal" Margin="0 10">
+            <TextBox x:Name="txtUrl" Width="500" Height="30" 
+                     VerticalAlignment="Center"
+                     FontSize="14"
+                     Padding="5"
+                     Background="#2D2D30" Foreground="White"
+                     BorderBrush="#007ACC"/>
+            <Button x:Name="btnFetchInfo" Content="Get Info"
+                    Width="100" Height="30" Margin="10 0"
+                    Background="#007ACC" Foreground="White" Click="btnFetchInfo_Click"/>
+            <Button x:Name="btnDownload" Content="Download MP3"
+                    Width="120" Height="30"
+                    Background="#28A745" Foreground="White" Click="btnDownload_Click"/>
+        </StackPanel>
+
+        <!-- Video Info -->
+        <StackPanel Grid.Row="1" Margin="0 10">
+            <TextBlock x:Name="lblTitle" FontSize="16" Foreground="White"/>
+            <TextBlock x:Name="lblChannel" FontSize="14" Foreground="Gray"/>
+            <TextBlock x:Name="lblDuration" FontSize="14" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Thumbnail -->
+        <Image x:Name="picThumbnail" Grid.Row="2" Height="200" 
+               Stretch="Uniform" Margin="0 10" />
+
+        <!-- Progress -->
+        <ProgressBar x:Name="progressBar" Grid.Row="3" Height="25" Margin="0 10"/>
+
+        <!-- Status -->
+        <TextBlock x:Name="lblStatus" Grid.Row="4" FontSize="14" Foreground="White"/>
+    </Grid>
+</Window>
